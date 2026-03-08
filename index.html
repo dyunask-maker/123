@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Card</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family:sans-serif;
+overflow:hidden;
+}
+
+/* envelope */
+
+.envelope{
+position:relative;
+width:260px;
+height:170px;
+background:#ff6b81;
+border-radius:10px;
+cursor:pointer;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-size:20px;
+}
+
+/* flap */
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff4757;
+clip-path:polygon(0 0,100% 0,50% 70%);
+transform-origin:top;
+transition:0.8s;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+/* card */
+
+.card{
+position:absolute;
+bottom:0;
+left:50%;
+transform:translateX(-50%) translateY(60%);
+width:230px;
+height:140px;
+background:white;
+border-radius:12px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:10px;
+font-size:18px;
+transition:0.8s;
+}
+
+.open .card{
+transform:translateX(-50%) translateY(-70%);
+}
+
+/* text animation */
+
+.message span{
+opacity:0;
+animation:fade 0.5s forwards;
+}
+
+@keyframes fade{
+to{opacity:1;}
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:fly 4s linear infinite;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-700px);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="env">
+Tap to open 💌
+
+<div class="flap"></div>
+
+<div class="card">
+<div class="message" id="msg"></div>
+</div>
+
+</div>
+
+<script>
+
+let text="🎂 Happy Birthday!\nChúc bạn một ngày thật vui!";
+
+let env=document.getElementById("env");
+
+env.addEventListener("click",openCard);
+env.addEventListener("touchstart",openCard);
+
+function openCard(){
+
+env.classList.add("open");
+
+typeText();
+createHearts();
+
+}
+
+function typeText(){
+
+let msg=document.getElementById("msg");
+
+msg.innerHTML="";
+
+let delay=0;
+
+for(let char of text){
+
+let span=document.createElement("span");
+
+span.innerHTML=char==="\\n"?"<br>":char;
+
+span.style.animationDelay=delay+"s";
+
+msg.appendChild(span);
+
+delay+=0.05;
+
+}
+
+}
+
+function createHearts(){
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+heart.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
